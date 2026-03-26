@@ -3,180 +3,235 @@
 <head>
   <meta charset="utf-8">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      width: 280px;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #1a1a2e;
       color: #e0e0e0;
-      overflow: hidden;
+      padding: 16px;
     }
 
     .header {
-      padding: 16px 16px 12px;
-      text-align: center;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #2a2a4a;
     }
 
     .header h1 {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       color: #fff;
-      letter-spacing: 0.3px;
     }
 
-    .header p {
-      font-size: 11px;
-      color: #888;
-      margin-top: 4px;
+    .header .logo {
+      font-size: 22px;
     }
 
-    .content {
-      padding: 20px 16px;
+    .status-bar {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 10px;
+      background: #16213e;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
     }
 
-    /* The big toggle button */
-    .toggle-btn {
-      width: 100%;
-      padding: 14px 20px;
+    .status-bar .icon { font-size: 24px; }
+
+    .status-bar .text {
+      font-size: 12px;
+      line-height: 1.4;
+      color: #a0a0c0;
+    }
+
+    .status-bar .text strong {
+      color: #fff;
+      display: block;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px 8px;
       border: none;
-      border-radius: 12px;
-      font-size: 14px;
+      border-radius: 10px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      transition: all 0.2s;
       position: relative;
       overflow: hidden;
     }
 
-    .toggle-btn::before {
-      content: '';
+    button:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    button:active { transform: translateY(0); }
+
+    .btn-hide {
+      background: linear-gradient(135deg, #e94560, #c23152);
+      color: white;
+    }
+
+    .btn-show {
+      background: linear-gradient(135deg, #0f3460, #16213e);
+      color: #7ec8e3;
+      border: 1px solid #1a4a7a;
+    }
+
+    button.loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    button.loading::after {
+      content: "";
       position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.2s;
-      background: rgba(255,255,255,0.1);
-    }
-
-    .toggle-btn:hover::before { opacity: 1; }
-    .toggle-btn:active { transform: scale(0.97); }
-
-    /* State: showing (places visible — button offers to hide) */
-    .toggle-btn.showing {
-      background: linear-gradient(135deg, #e74c3c, #c0392b);
-      color: #fff;
-    }
-
-    /* State: hidden (places hidden — button offers to show) */
-    .toggle-btn.hidden {
-      background: linear-gradient(135deg, #2ecc71, #27ae60);
-      color: #fff;
-    }
-
-    .toggle-btn .icon { font-size: 18px; }
-
-    /* Status indicator */
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: #aaa;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
+      top: 50%; left: 50%;
+      width: 16px; height: 16px;
+      margin: -8px 0 0 -8px;
+      border: 2px solid transparent;
+      border-top-color: #fff;
       border-radius: 50%;
-      flex-shrink: 0;
+      animation: spin 0.6s linear infinite;
     }
 
-    .status-dot.visible { background: #2ecc71; }
-    .status-dot.hidden { background: #e74c3c; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Not on maps warning */
+    .result-msg {
+      font-size: 11px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: none;
+      line-height: 1.4;
+    }
+
+    .result-msg.success {
+      display: block;
+      background: #0a3d2a;
+      color: #4ade80;
+      border: 1px solid #166534;
+    }
+
+    .result-msg.error {
+      display: block;
+      background: #3d0a0a;
+      color: #f87171;
+      border: 1px solid #7f1d1d;
+    }
+
+    .result-msg.info {
+      display: block;
+      background: #1e3a5f;
+      color: #93c5fd;
+      border: 1px solid #1e40af;
+    }
+
     .not-maps {
-      padding: 24px 16px;
       text-align: center;
+      padding: 20px 10px;
+      display: none;
     }
 
-    .not-maps .icon { font-size: 32px; margin-bottom: 12px; }
-    
+    .not-maps .emoji { font-size: 36px; margin-bottom: 10px; }
+
     .not-maps p {
-      font-size: 12px;
-      color: #888;
+      font-size: 13px;
+      color: #a0a0c0;
       line-height: 1.5;
     }
 
-    .not-maps a {
-      display: inline-block;
+    .footer {
       margin-top: 12px;
-      padding: 8px 16px;
-      background: #4285f4;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .not-maps a:hover { background: #3367d6; }
-
-    /* Keyboard hint */
-    .hint {
+      text-align: center;
       font-size: 10px;
       color: #555;
-      text-align: center;
-      padding-bottom: 12px;
     }
 
-    .hint kbd {
-      background: #2a2a3e;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: monospace;
+    .debug-toggle {
+      display: block;
+      margin: 8px auto 0;
+      background: none;
+      border: 1px solid #333;
+      color: #777;
       font-size: 10px;
-      border: 1px solid #3a3a5e;
+      padding: 4px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      flex: none;
+    }
+
+    .debug-toggle:hover {
+      color: #aaa;
+      border-color: #555;
+      transform: none;
+      filter: none;
+    }
+
+    .debug-panel {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .debug-log {
+      background: #0d0d1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      padding: 8px;
+      font-family: "SF Mono", Menlo, monospace;
+      font-size: 10px;
+      color: #8888aa;
+      max-height: 200px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
     }
   </style>
 </head>
 <body>
-  <div id="main-view" style="display:none">
+
+  <div id="mainUI">
     <div class="header">
-      <h1>🗺️ Maps Declutter</h1>
-      <p>Toggle your saved places on/off</p>
+      <span class="logo">🗺️</span>
+      <h1>Maps Declutter</h1>
     </div>
-    <div class="content">
-      <button id="toggle-btn" class="toggle-btn showing">
-        <span class="icon">👁️‍🗨️</span>
-        <span id="btn-label">Hide Saved Places</span>
-      </button>
-      <div class="status">
-        <div id="status-dot" class="status-dot visible"></div>
-        <span id="status-text">Saved places are visible</span>
+
+    <div class="status-bar">
+      <span class="icon" id="statusIcon">📍</span>
+      <div class="text" id="statusText">
+        <strong>Places are visible</strong>
+        All saved lists shown on map.
       </div>
     </div>
-    <div class="hint">
-      Tip: Hides favorites, starred, want-to-go markers
+
+    <div class="buttons">
+      <button class="btn-hide" id="btnHide">🧹 Hide All</button>
+      <button class="btn-show" id="btnShow">📍 Show All</button>
+    </div>
+
+    <div class="result-msg" id="resultMsg"></div>
+
+    <button class="debug-toggle" id="toggleDebug">Show Debug Log</button>
+    <div class="debug-panel" id="debugPanel">
+      <pre class="debug-log" id="debugLog"></pre>
     </div>
   </div>
 
-  <div id="not-maps-view" style="display:none">
-    <div class="not-maps">
-      <div class="icon">🗺️</div>
-      <p>Open Google Maps first, then<br>click this extension to toggle<br>your saved places.</p>
-      <a href="https://www.google.com/maps" target="_blank">Open Google Maps →</a>
-    </div>
+  <div id="notMaps" class="not-maps">
+    <div class="emoji">🗺️</div>
+    <p>Navigate to <strong>Google Maps</strong> first,<br>then click this extension.</p>
   </div>
+
+  <div class="footer">v3.1 — Click Hide/Show to toggle saved places</div>
 
   <script src="popup.js"></script>
 </body>

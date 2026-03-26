@@ -6,22 +6,29 @@ A browser extension that toggles saved places (Favorites, Want to Visit, Starred
 
 ## The Problem
 
-Google Maps shows all your saved places — favorites, starred locations, want-to-go pins, and bookmarked spots — all at once. If you've been saving places for years, your map becomes an unreadable mess of overlapping markers.
+If you've been saving places on Google Maps for years, your map looks like this — an unreadable mess of overlapping markers:
 
-**Google provides no built-in way to hide them all at once.**
+![Before — cluttered map](screenshot-before.png)
+
+Google provides no built-in way to hide them all at once.
 
 ## The Solution
 
-Maps Declutter adds a toolbar button that instantly hides (or shows) all your saved place markers. One click for a clean map. One click to bring them back.
+One click and your map is clean again:
+
+![After — clean map](screenshot-after.png)
+
+Maps Declutter uses Google Maps' own "Hide on your map" feature to toggle all your saved lists at once. Click **Hide** to declutter, click **Show** to bring everything back.
 
 ## How It Works
 
-The extension uses multiple strategies to catch all saved-place markers:
+The extension automates what you'd otherwise do manually for each list:
 
-- **CSS injection** — hides known saved-place layer classes
-- **DOM manipulation** — finds and hides marker elements by their attributes
-- **Overlay pane detection** — hides container layers that hold saved-place content
-- **Mutation observer** — catches new markers added as you pan and zoom
+1. Opens the **Saved** panel in Google Maps
+2. Finds each of your saved lists (Favorites, Want to go, Starred places, etc.)
+3. Clicks the context menu on each list
+4. Selects **"Hide on your map"** (or "Show on your map" to restore)
+5. Closes the panel — done
 
 ## Install
 
@@ -64,10 +71,8 @@ See [INSTALL.md](INSTALL.md) for detailed instructions for each browser, includi
 ```
 gmaps-declutter/
   manifest.json   — Extension manifest (Manifest V3)
-  content.js      — Injected into Maps pages, handles hiding/showing
-  content.css     — CSS rules for hiding saved-place layers
   popup.html      — Extension popup UI
-  popup.js        — Popup logic, communicates with content script
+  popup.js        — Popup logic, injects toggle script into Maps
   icons/          — Extension icons (16, 32, 48, 128px)
 ```
 
