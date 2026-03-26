@@ -1,0 +1,44 @@
+/* 
+  Google Maps Declutter — CSS injection approach
+  Hides saved places overlays by targeting the layers Google Maps renders them in.
+  This is the most reliable method since it doesn't depend on clicking UI elements.
+*/
+
+/* When declutter mode is active, hide saved place markers and labels */
+body.gmaps-declutter-active [data-layer-id="SavedPlacesLayer"],
+body.gmaps-declutter-active [data-layer-id="saved_places"],
+body.gmaps-declutter-active [data-layer-id="savedPlaces"] {
+  display: none !important;
+}
+
+/* 
+  Google Maps renders saved places as custom overlay markers.
+  These appear in canvas layers and as DOM elements depending on zoom level.
+  We target multiple known selectors across different Maps versions.
+*/
+
+/* Hide the "Saved" chip/label markers on the map */
+body.gmaps-declutter-active .gm-saved-place,
+body.gmaps-declutter-active [data-tooltip*="Saved"],
+body.gmaps-declutter-active .saved-place-marker {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Notification badge for declutter state */
+.gmaps-declutter-badge {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a1a2e;
+  color: #e0e0e0;
+  padding: 8px 20px;
+  border-radius: 24px;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  font-size: 13px;
+  z-index: 10000;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
