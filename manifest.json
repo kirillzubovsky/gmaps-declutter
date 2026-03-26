@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Google Maps Declutter",
+  "version": "3.1.0",
+  "description": "Toggle saved places (Favorites, Want to Visit, etc.) on Google Maps with one click.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.google.com/maps/*", "https://maps.google.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
